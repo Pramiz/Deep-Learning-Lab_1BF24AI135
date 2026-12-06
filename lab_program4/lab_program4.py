@@ -21,7 +21,8 @@ def make(mode):
             branches.append(L.GlobalMaxPooling1D()(a))
         z=L.Concatenate()(branches)
     z=L.Dropout(.2,seed=SEED)(z);return K.Model(inp,L.Dense(4,activation='softmax')(z))
-results={}
+results={}; ablation_rows=[]
 for name,mode in [('Mean embedding baseline','mean'),('Multi-kernel CNN (no gate)','cnn'),('Multi-kernel CNN + gate','gated')]:
-    model=make(mode);h,acc=train_eval(tf,model,K.optimizers.Adam(.001),data,epochs=6);results[name]=acc;print(f'{name}: params={model.count_params():,}, validation={h["val_accuracy"][-1]:.4f}, test={acc:.4f}',flush=True)
-print('Ablation: gate accuracy change (percentage points):',round(100*(results['Multi-kernel CNN + gate']-results['Multi-kernel CNN (no gate)']),2));compare_plot(HERE,results,'ablation.png')
+    model=make(mode);h,acc=train_eval(tf,model,K.optimizers.Adam(.001),data,epochs=6);results[name]=acc;ablation_rows.append({'Model':name,'Parameters':model.count_params(),'Validation accuracy':h['val_accuracy'][-1],'Test accuracy':acc})
+report_table('AG News model comparison',ablation_rows)
+report_table('Gated extension ablation',[{'Change in test accuracy (percentage points)':100*(results['Multi-kernel CNN + gate']-results['Multi-kernel CNN (no gate)'])}]);compare_plot(HERE,results,'ablation.png')

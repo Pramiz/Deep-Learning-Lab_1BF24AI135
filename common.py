@@ -17,6 +17,13 @@ def savefig(folder, name):
     plt.tight_layout()
     plt.savefig(folder / name, dpi=120, bbox_inches='tight')
     plt.close()
+    try:
+        from IPython import get_ipython
+        from IPython.display import display, Image
+        if get_ipython() is not None:
+            display(Image(filename=str(folder / name)))
+    except ImportError:
+        pass
 
 def tf_setup():
     import tensorflow as tf
@@ -48,3 +55,20 @@ def compare_plot(folder, results, name='comparison.png'):
     plt.barh(labels,vals,color='#3878ad'); plt.xlim(0,1); plt.xlabel('Held-out test accuracy'); plt.title('Model comparison')
     for i,v in enumerate(vals): plt.text(min(v+.012,.92),i,f'{v:.3f}',va='center')
     savefig(folder,name)
+
+def report_table(title, rows):
+    """Display computed results as a native table in Jupyter, or aligned text in a terminal."""
+    import pandas as pd
+    table = pd.DataFrame(rows)
+    try:
+        from IPython import get_ipython
+        from IPython.display import display, Markdown
+        if get_ipython() is not None:
+            display(Markdown("**" + title + "**"))
+            display(table)
+            return table
+    except ImportError:
+        pass
+    print("\n" + title)
+    print(table.to_string(index=False))
+    return table
