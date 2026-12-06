@@ -1,0 +1,5 @@
+LAB PROGRAM 4 | AG News multi-kernel CNN and gated-convolution ablation
+Mean embedding baseline: params=768,260, validation=0.8250, test=0.8390
+Multi-kernel CNN (no gate): params=805,588, validation=0.8420, test=0.8730
+Multi-kernel CNN + gate: params=842,596, validation=0.8490, test=0.8660
+Ablation: gate accuracy change (percentage points): -0.7

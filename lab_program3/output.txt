@@ -1,0 +1,9 @@
+LAB PROGRAM 3 | Residual CNN, transfer learning and Grad-CAM
+Plain: params=38,538, test=0.3340
+Residual: params=38,538, test=0.3040
+Residual + BN: params=38,730, test=0.0820
+Residual + BN + augmentation: params=38,730, test=0.1380
+Grad-CAM: actual= bird ; predicted= airplane
+Warmup frozen accuracy: 0.7940
+Frozen features: trainable=12,810, test=0.8020
+Partial fine-tuning: trainable=1,207,690, test=0.8100

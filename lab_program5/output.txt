@@ -1,0 +1,9 @@
+LAB PROGRAM 5 | NumPy RNN, BPTT, gradient verification and spoken digits
+Wx: maximum absolute gradient error 8.689e-12
+Wh: maximum absolute gradient error 1.052e-11
+b: maximum absolute gradient error 5.678e-12
+Wy: maximum absolute gradient error 1.046e-11
+c: maximum absolute gradient error 5.075e-12
+Speaker-held-out splits: [np.str_('george'), np.str_('jackson'), np.str_('lucas'), np.str_('nicolas')] theo yweweler
+Prepared MFCC shape: (1200, 80, 13)
+Spoken digit test accuracy: 0.4850

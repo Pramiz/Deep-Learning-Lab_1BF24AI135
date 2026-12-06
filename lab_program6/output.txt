@@ -1,0 +1,13 @@
+LAB PROGRAM 6 | RNN, LSTM, GRU, gradient clipping and masked sentiment
+Memory SimpleRNN: test=1.0000, params=1,154, train_seconds=2.49
+Memory LSTM: test=1.0000, params=4,418, train_seconds=3.12
+Memory GRU: test=0.5275, params=3,426, train_seconds=3.77
+Recurrent multiplier 0.5: gradient at 40 steps = 9.095e-13
+Recurrent multiplier 1.0: gradient at 40 steps = 1.000e+00
+Recurrent multiplier 1.5: gradient at 40 steps = 1.106e+07
+Global norm before clipping: 150.00; after: 5.00
+Unclipped recurrence losses: [55873.8984375, inf]
+Clipped recurrence losses: [55873.8984375, 270.58319091796875, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+Sentiment Single GRU: test=0.7283, params=391,938, train_seconds=6.50
+Sentiment Stacked GRU: test=0.6467, params=398,274, train_seconds=12.85
+Sentiment Bidirectional GRU: test=0.7250, params=399,874, train_seconds=9.87

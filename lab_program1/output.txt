@@ -1,0 +1,18 @@
+LAB PROGRAM 1 | Gradient descent, MLPs and regularization
+Batch: slope=2.0346, intercept=0.8771, MSE=0.004817
+Stochastic: slope=2.0001, intercept=0.9998, MSE=0.000000
+Mini-batch: slope=2.0031, intercept=0.9898, MSE=0.000034
+SGD momentum constant: test accuracy 0.7660
+SGD momentum scheduled: test accuracy 0.7620
+Nesterov constant: test accuracy 0.7600
+Nesterov scheduled: test accuracy 0.7800
+Adam constant: test accuracy 0.8240
+Adam scheduled: test accuracy 0.8140
+RMSprop constant: test accuracy 0.7260
+RMSprop scheduled: test accuracy 0.7560
+Plain: epochs=18, final train=0.9050, val=0.7825, test=0.7440
+Dropout: epochs=18, final train=0.9025, val=0.7650, test=0.7300
+L2: epochs=18, final train=0.8825, val=0.7675, test=0.7560
+Augmentation: epochs=18, final train=0.7800, val=0.7375, test=0.7060
+Early stopping: epochs=11, final train=0.8675, val=0.7800, test=0.7360
+Residual: epochs=18, final train=0.9475, val=0.8000, test=0.7620
